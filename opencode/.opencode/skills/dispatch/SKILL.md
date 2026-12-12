@@ -18,6 +18,10 @@ Parallelize only when **at least two** of these hold:
 - Each track is big enough that a context handover costs less than it saves.
 - You can name the partition rule in one sentence before you start.
 
+**The default is a small chain, not a fleet:** for most tasks, use at most one
+reconnaissance unit (`outrider`) followed by one write unit (`hammer` or
+`mason`). Fan out only when the tracks are truly independent.
+
 Do not parallelize:
 
 - A change smaller than a few files. One `hammer` call beats a coordination
@@ -69,6 +73,8 @@ Rules for the handoff:
   unit that did not look hard enough. Silence there hides scope creep.
 - **`blocked` is a valid answer.** A unit that stops at a real blocker and
   reports it has done its job. A unit that improvises around a blocker has not.
+- **Keep it compact.** Contract plus at most three evidence pointers (a
+  `path:line` or a command). No narratives, no restating the brief.
 
 The parent states the contract in the brief, so a unit returns it without having
 to know this skill exists.
@@ -99,8 +105,9 @@ Never partition by "whoever gets there first". That is a race, not a plan.
 - **Foreground** only when you must read the result before continuing.
 - Launch the independent ones together, not one after another. Dispatching them
   in sequence and waiting defeats the entire purpose.
-- Cap concurrency. Three to five is the practical ceiling. Past that you lose
-  track of which unit reported what.
+- Cap concurrency explicitly: default 2–3 concurrent units, hard cap 4. Never
+  exceed it for routine work. Past that you lose track of which unit reported
+  what, and the wide fan-out returns weaker work, not faster work.
 - Background units notify you on completion. Do not poll for them and do not
   sleep waiting. Keep working on independent tracks. A background unit that runs
   far longer than the task warranted is itself a signal that the track was too

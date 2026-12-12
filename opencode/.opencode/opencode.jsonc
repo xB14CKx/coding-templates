@@ -286,49 +286,33 @@
   // ─────────────────────────────────────────────────────────────────────────
   // BLOCK 3 — AGENT SCOPE
   //
-  // THIS IS THE BLOCK YOU EDIT when your provider changes or you retune the
-  // setup. It ships filled in: every ID below is live right now, and
-  // `opencode debug agents` prints the model each unit actually resolves to.
+  // Cross-cutting agent scope only. There is currently NO per-agent model
+  // tiering configured: every unit inherits the top-level session `model`
+  // above, and `opencode debug agents` prints what each unit resolves to.
   //
   // Values live here rather than in the ten agent files so this is one edit
   // instead of ten — config `agents` merges over the Markdown agent and its
   // scalar `model` wins.
   //
-  // !! The merge applies to the SUBAGENT DISPATCH path only. `opencode run
-  // --agent <name>` ignores the per-agent model and uses the top-level `model`
-  // instead. Verified on v2.0.27: a `run --agent adjutant` session recorded
-  // big-pickle while adjutant's own entry says space-bunny-free. That is a
-  // CLI-path quirk, not a config bug — and it costs an afternoon to rediscover.
+  // !! If you add per-agent `model` overrides here, the merge applies to the
+  // SUBAGENT DISPATCH path only. `opencode run --agent <name>` may ignore the
+  // per-agent model and use the top-level `model` instead. Verified on v2.0.27:
+  // a `run --agent adjutant` session recorded big-pickle while adjutant's own
+  // entry said space-bunny-free. That is a CLI-path quirk, not a config bug —
+  // and it costs an afternoon to rediscover.
   //
   // WARROOM has no entry on purpose. It runs on the session default above, so
   // one line moves every routing decision at once.
   //
-  // How many models to pick: enough to cover the range — a fast one for
-  // retrieval, a strong one for the work you pay for, and a third only when a
-  // unit genuinely needs different behaviour. This setup uses four. Three is a
-  // fine answer. One is fine too, if you are on a paid account.
+  // Do not add a reasoning suffix such as `#high` reflexively. Measured here
+  // over 3 trials, one free model scored 4.33 plain and 3.67 at `#high` — the
+  // higher-effort setting was worse. Re-measure on your own task.
   //
-  // Do not add a reasoning suffix such as `#high` on the strength of this
-  // file. Measured here over 3 trials, one free model scored 4.33 plain and
-  // 3.67 at `#high` — the higher-effort setting was worse. Re-measure on your
-  // own task before assuming effort buys anything.
-  //
-  // The measured spread behind these picks, on a 5-item reasoning task, n=3:
-  //
-  //   muse-spark-1.3-contributor-free 5.00    mimo-v2.6-flash-free 4.67
-  //   big-pickle 4.33                        space-bunny-free 3.00
-  //
-  // That task was reasoning on puzzles, NOT code editing. Read it as a starting
-  // point to re-measure from — not as a ranking, and not as a claim about how
-  // any of these models write code.
-  //
-  // WARNING: before swapping any ID in, confirm your provider has it, and that
-  // it is priced 0 if you are on a free tier. A model the provider does not
-  // have makes that agent fail to start, which is worse than no tiering at all.
-  // See .opencode/brain/pitfalls/model-catalog-is-not-truth.md.
-  //
-  // Models and agent scope share the single JSON `agents` key, so they are one
-  // block rather than two: model tiers first, cross-cutting scope last.
+  // WARNING: before adding or swapping any model ID, confirm your provider has
+  // it, and that it is priced 0 if you are on a free tier. A model the provider
+  // does not have makes that agent fail to start. Confirm IDs and cost rather
+  // than trusting the catalog — see
+  // .opencode/brain/pitfalls/model-catalog-is-not-truth.md.
   //
   // Per-agent permissions live in `.opencode/agents/*.md` so each unit travels
   // with its own file. Only cross-cutting overrides belong here.

@@ -145,6 +145,22 @@ for (const p of ["INDEX.md", "stack.md", "inbox.md"]) {
   if (!fs.existsSync(path.join(oc, "brain", p))) fail(`brain/${p} missing`);
 }
 
+// --- onboarding placeholders ---
+const stackPath = path.join(oc, "brain", "stack.md");
+if (
+  fs.existsSync(stackPath) &&
+  fs.readFileSync(stackPath, "utf8").includes("**Not yet detected.**")
+) {
+  fail("brain/stack.md still has onboarding placeholder (run /onboard)");
+}
+const conventionsPath = path.join(root, "CONVENTIONS.md");
+if (
+  fs.existsSync(conventionsPath) &&
+  fs.readFileSync(conventionsPath, "utf8").includes("Fill this in during `/onboard`.")
+) {
+  fail("CONVENTIONS.md still has onboarding placeholder (run /onboard)");
+}
+
 console.log(`agents=${agentIds.size} skills=${skillIds.size} commands=${commandNames.size}`);
 if (failures) {
   console.log(`${failures} problem(s) found`);

@@ -1,7 +1,7 @@
 # Plugin Guide
 
 **You do not need any plugin for this template to work.** It is self-contained:
-ten units, ten commands, nine skills, the brain, and the safety rails are all
+ten units, twelve commands, nine skills, the brain, and the safety rails are all
 in `.opencode/`. Nothing below is installed.
 
 This page exists for one reason: to tell you what *not* to install.

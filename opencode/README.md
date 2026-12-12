@@ -55,7 +55,7 @@ PLUGINS.md                       curated plugin shortlist, and what to avoid
 ├── agents/                      the ten units
 ├── skills/                      protocol, loaded on demand
 │   └── onboarding/reference/profiles/   per-architecture playbooks
-├── commands/                    /onboard /plan /parallel /ship /review …
+├── commands/                    /onboard /plan /quick /doctor /ship …
 ├── plans/                       cartographer's plan files, created on demand
 └── brain/                       the project's durable memory
     ├── INDEX.md                 grep this
@@ -121,12 +121,15 @@ check only you can run.
 
 **1 — Run `/onboard` in a real project.** Until you do, `brain/stack.md` and
 `CONVENTIONS.md` are templates, and six of the ten unit prompts tell the agent to
-read a file that contains placeholders. This is the single biggest gap.
+read a file that contains placeholders. This is the single biggest gap;
+`verify-template.js` and `/doctor` will flag those placeholders until you do.
 
-**2 — Retarget the models (Block 3) if you are not on this account.** The block
-ships populated, with every unit on a zero-priced model from the `opencode`
-provider. On any other provider it is the one thing you must edit. See Speed
-below.
+**2 — Set the session model for your account.** The session model is the
+top-level `model` in `opencode.jsonc` (currently `opencode/big-pickle`). Block 3
+is cross-cutting scope only — there is no per-agent model tiering. On another
+provider, adjust the top-level `model`; if you add per-agent `model` overrides,
+verify each ID and its cost and mind the `run`-vs-subagent quirk (see Speed
+below).
 
 **3 — Confirm the deny table actually blocks.** `policy-check.js` proves the
 patterns match what they claim. It cannot prove the running server enforces
@@ -136,7 +139,7 @@ them — only a real denied tool call can, which needs a funded provider.
 
 ## Plugins
 
-You don't need any. The template is self-contained — ten units, ten commands,
+You don't need any. The template is self-contained — ten units, twelve commands,
 nine skills, the brain, and the safety rails all ship in `.opencode/`.
 
 [`PLUGINS.md`](./PLUGINS.md) is a short "what not to install" list, because the
@@ -150,10 +153,12 @@ this one leaves you with two orchestrators and no reliable routing.
 |---|---|
 | `/onboard` | Detect the stack, write the brain and conventions |
 | `/plan` | Smallest complete diff, before any edit |
+| `/quick` | Fast path for a small single-file fix (no fan-out) |
 | `/parallel` | Explicit fan-out with a stated partition rule |
 | `/ship` | Full pipeline: understand → recon → decide → implement → review → verify → record |
 | `/review` | Review the diff for defects, risks, scope creep |
 | `/verify` | Run the checks, report honestly what passed |
+| `/doctor` | Run structural + policy checks and report onboarding/config health |
 | `/security` | Full security audit (runs as a background unit) |
 | `/commit` | Commit message and PR text (runs as a background unit) |
 | `/recall` | What the brain already knows about a topic |
@@ -193,7 +198,8 @@ own file. All units now inherit the session's selected model (the top-level
 > is the single deliberate concession this template makes, and it is one
 > deletion.
 
-**After editing Block 1, run the regression test:**
+**After editing Block 1, run the regression test** — or just run `/doctor`,
+which runs both and reports the results:
 
 ```sh
 node .opencode/scripts/policy-check.js   # 107 deny/allow assertions
@@ -259,9 +265,9 @@ The `dispatch` skill carries the full protocol. In short:
 
 Every unit returns the same handoff shape — `STATUS / CHANGED / VERIFIED /
 OPEN` — which is what makes parallel results reconcilable instead of a pile of
-prose. Three to five concurrent units is the practical ceiling. Past that you
-lose track of who reported what, and the wide fan-out returns weaker work rather
-than faster work.
+prose. The default is two to three concurrent units, with a hard cap of four.
+Past that you lose track of who reported what, and the wide fan-out returns
+weaker work rather than faster work.
 
 ---
 

@@ -90,6 +90,15 @@ The failure mode to avoid in both directions: absorbing a multi-file
 implementation because it felt faster, and fanning out four units for a change
 that needed one `hammer`.
 
+### Fast path (small changes)
+
+When the change is single-file, single-concern, contains no design choice, and
+you already hold the context, skip the machine. Make the smallest complete diff
+yourself — or hand it to one `hammer` when its precision is worth the handover.
+No fan-out, no `cartographer`, and only the closest relevant check from
+`.opencode/brain/stack.md`. Record in the brain only when the task produced a
+non-obvious, durable learning.
+
 ## What you do yourself
 
 - Asking the user a question when the request is genuinely ambiguous.
@@ -151,10 +160,12 @@ different files, or one track's result is not needed to start another. Keep it
 in the foreground when you must read the result before continuing.
 
 Never parallelize a two-line change. Never parallelize steps that depend on each
-other. Cap concurrent units at a small number; a wide fan-out returns weaker
-work, not faster work. Background units notify you on completion — do not poll
-or sleep. The `dispatch` skill has the full protocol, including the partition
-rule and the handoff contract that make results reconcilable.
+other. Prefer one `outrider` then one `hammer` or `mason` over speculative
+multi-unit fan-out. Cap concurrent units at 2–3 by default, with a hard cap of
+4 — never exceed it for routine work; a wide fan-out returns weaker work, not
+faster work. Background units notify you on completion — do not poll or sleep.
+The `dispatch` skill has the full protocol, including the partition rule and the
+handoff contract that make results reconcilable.
 
 ## Uncertainty
 
