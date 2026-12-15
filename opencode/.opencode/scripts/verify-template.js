@@ -114,6 +114,7 @@ for (const f of readDir(path.join(oc, "commands"))) {
 
 // --- config ---
 const cfgPath = path.join(oc, "opencode.jsonc");
+let cfg = null;
 if (!fs.existsSync(cfgPath)) {
   fail("no .opencode/opencode.jsonc");
 } else {
@@ -122,7 +123,6 @@ if (!fs.existsSync(cfgPath)) {
     .split("\n")
     .map((l) => l.replace(/^\s*\/\/.*$/, ""))
     .join("\n");
-  let cfg;
   try {
     cfg = JSON.parse(stripped);
   } catch (e) {
@@ -137,6 +137,70 @@ if (!fs.existsSync(cfgPath)) {
     for (const id of Object.keys(cfg.agents ?? {})) {
       if (!agentIds.has(id)) fail(`config references unknown agent "${id}"`);
     }
+  }
+}
+
+// --- conflicting orchestrator/plugins ---
+const conflicting = new Set([
+  "opencode-arise",
+  "@bluelovers/opencode-arise",
+  "oh-my-opencode",
+  "opencode-ensemble",
+  "opencode-conclave",
+  "opencode-dynamic-workflows",
+  "opencode-mission-control",
+  "flowdeck",
+]);
+
+const normalizePluginName = (name) => {
+  if (name.startsWith("@")) {
+    const parts = name.split("@"); // ["", "scope/name", "version?"]
+    if (parts.length >= 3) return `@${parts[1]}`;
+    return name;
+  }
+  return name.split("@")[0];
+};
+
+const noteConflict = (name) => {
+  const base = normalizePluginName(name);
+  if (conflicting.has(name) || conflicting.has(base)) {
+    fail(`conflicting orchestrator/plugin configured: ${name} (WARROOM must remain the only orchestrator)`);
+  }
+};
+
+const collectPluginNames = (value) => {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.filter((v) => typeof v === "string");
+  return [];
+};
+
+if (cfg) {
+  for (const name of [...collectPluginNames(cfg.plugin), ...collectPluginNames(cfg.plugins)]) {
+    noteConflict(name);
+  }
+}
+
+const pkgPath = path.join(root, "package.json");
+if (fs.existsSync(pkgPath)) {
+  try {
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+    for (const section of ["dependencies", "devDependencies", "optionalDependencies"]) {
+      for (const name of Object.keys(pkg[section] ?? {})) {
+        noteConflict(name);
+      }
+    }
+  } catch (e) {
+    fail(`package.json does not parse: ${e.message}`);
+  }
+}
+
+for (const dir of ["plugins", "plugin"]) {
+  const full = path.join(oc, dir);
+  if (!fs.existsSync(full)) continue;
+  const entries = fs.readdirSync(full);
+  const hasCode = entries.some((f) => /\.(js|ts|mjs|cjs)$/.test(f));
+  if (hasCode) {
+    fail(`local runtime plugin files present (${dir}); template ships no runtime plugin by default - remove or document an explicit exception`);
   }
 }
 

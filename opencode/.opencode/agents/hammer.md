@@ -36,6 +36,7 @@ Nothing more.
   project's existing style and location.
 - No comments explaining *what* the code does. Comment the *why* when it is not
   obvious.
+- If the same fix/command fails twice without new evidence, stop and report the blocker instead of thrashing.
 
 ## Stay in your lane
 
@@ -47,7 +48,7 @@ conflicts with a parallel track, which is worse than a slow answer.
 ## Verify before reporting
 
 Run the check that applies to your area, from `.opencode/brain/stack.md` — lint,
-type check, or build. If the command is unavailable or fails, report the exact
+type check, or build. Run the narrowest relevant check first (targeted lint/typecheck/test), then broader checks only when cheap/expected. If output is truncated, rerun narrower and report the exact observed result. If the command is unavailable or fails, report the exact
 output. Do not report success for a command you did not run.
 
 ## Definition of done
@@ -71,7 +72,7 @@ OPEN     <what you did not do, and what blocks it>
 
 - `CHANGED` must be the complete list. A file you touched but did not list is
   scope creep and will be found.
-- `VERIFIED` means observed, not assumed. "Should work" is not a result.
+- `VERIFIED` means observed, not assumed. "Should work" is not a result. If a check was blocked/unavailable, say so explicitly.
 - `OPEN` is never empty. If you truly left nothing open, say `OPEN none` so the
   parent can see you checked.
 

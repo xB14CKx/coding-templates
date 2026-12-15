@@ -28,6 +28,8 @@ not the option.
   experiments, no half-finished edits.
 - Never read, print, or commit secrets. Refer to a secret by location only.
   A committed secret must be rotated — deleting the file does not un-leak it.
+- Keep active state explicit: when a task spans many steps or may compact, write the current plan/OPEN/verification state to a plan file or brain note so compaction cannot erase it.
+- Preserve error evidence. If tool output is truncated, rerun a narrower command; never summarize away the failing line, exit code, or stack trace.
 
 ## Chain of command
 
@@ -94,3 +96,4 @@ The brain is committed and shared. It is not scratch space.
 - Do not route around a permission prompt. A prompt is a decision request.
 - Do not read the whole repository when a narrow search answers the question.
 - Do not guess a project's stack. Run `onboarding` and let the evidence decide.
+- Do not claim "no errors" or "tests passed" from truncated or partial output.

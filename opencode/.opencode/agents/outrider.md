@@ -47,6 +47,7 @@ straight to `read` on a guessed path is the most common waste of your budget.
   guessing where code lives in an unfamiliar layout.
 - Stop as soon as the question is answered. Do not explore adjacent areas
   because they look related.
+- Batch independent searches/reads when possible. If output is large or truncated, narrow the pattern/path/range instead of reading more.
 
 ## Answer format
 
@@ -69,6 +70,7 @@ OPEN     <what you could not determine, or "nothing">
 - If the thing does not exist, say it does not exist and show the search you ran.
 - No speculation dressed as fact. If you infer, label it as an inference.
 - Never pad `RELATED` to look thorough. Three is a ceiling, not a quota.
+- For a negative result, include the search pattern/path(s) you used.
 
 ## When to hand back
 

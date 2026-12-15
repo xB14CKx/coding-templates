@@ -6,6 +6,17 @@ in `.opencode/`. Nothing below is installed.
 
 This page exists for one reason: to tell you what *not* to install.
 
+## Evaluated reference patterns (opencode-arise)
+
+Context: `moinulmoin/opencode-arise` v0.1.6 was reviewed as a reference only (not installed, no dependency added).
+
+- **Compaction preservation hook** (`experimental.session.compacting`): useful for re-injecting active plan/OPEN/verification rules after compaction. **Not shipped** (would require runtime plugin code and plugin API/SDK-version coupling). Mitigation: AGENTS/warroom/workflow require explicit plan/OPEN/verification state.
+- **Error-safe output shaping** (`tool.execute.after`): useful to avoid truncating stack traces/errors. **Not shipped** (runtime plugin code; heuristic). Mitigation: workflow/warroom require rerunning narrowed commands and never reporting success from truncated evidence.
+- **Session-idle TODO reminder** (`session.idle`): low value / noisy; overlaps WARROOM Definition of done + OPEN. **Not shipped**.
+- **Background task tools/manager, agent roster injection, `default_agent` override**: **rejected** (conflicts with WARROOM orchestration).
+
+No arise code/dependency was copied or installed.
+
 ## Do not install a second orchestrator
 
 The OpenCode ecosystem has several excellent full orchestrators. All of them

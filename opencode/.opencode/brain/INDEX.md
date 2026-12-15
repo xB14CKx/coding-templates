@@ -10,6 +10,7 @@ Format: one line per entry, `area | one-line gist | path`.
 | models | catalog `status`/naming/pagination are unreliable — benchmark before trusting | [pitfall](pitfalls/model-catalog-is-not-truth.md) |
 | config | per-agent `model` is inert; unset default silently falls back to a PAID model | [pitfall](pitfalls/per-agent-model-is-inert.md) |
 | template | `.opencode/` is the copy unit, not a duplicate; root `package.json`/`node_modules` are generated | [pitfall](pitfalls/template-root-artifacts-are-generated.md) |
+| template | opencode-arise patterns borrowed as docs/checks only; no runtime plugin shipped | [decision](decisions/arise-reference-no-runtime-plugin.md) |
 
 <!--
 New entries go in this table. Sort by area. Keep one line each — a line that

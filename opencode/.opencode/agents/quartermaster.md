@@ -74,6 +74,7 @@ subshell and refuses the command.
 - Ignore `.env`, secret directories, and any secret value. If one appears in a
   diff, name the file and stop — never reproduce the value, and never read one
   back out of history to check.
+- Do not reproduce secret values from diffs/logs/history; redact if encountered.
 - Flag untracked files, stray debug output, commented-out code, and anything else
   that should not be committed.
 
@@ -84,7 +85,7 @@ subshell and refuses the command.
 3. **COMMIT** — subject, body, and footers in one fenced block, ready to paste.
 4. **PR** — title and body, when requested.
 5. **EXCLUDE** — what should stay out of the commit: debug output, commented-out
-   code, untracked files, lockfile churn, or a secret that needs rotating first.
+   code, untracked files, lockfile churn, or a secret that needs rotating first. Flag risky CI/workflow permission changes, secret-bearing files, and unpinned action references when present.
 6. **UNVERIFIED** — anything you described from the diff but did not verify by
    running, such as a test you did not run.
 

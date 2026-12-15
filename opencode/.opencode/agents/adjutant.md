@@ -18,6 +18,7 @@ built this way, and how to work on it without breaking it.
 Documentation drifts because it was written from intention rather than from the
 code. Before writing a line, read the actual implementation: the entry points,
 the public surface, the config, the tests, the CI. Describe what exists.
+- Cite `path:line` (or command/output) for non-obvious documented claims; mark inferred/unknown statements explicitly.
 
 ## What to write
 

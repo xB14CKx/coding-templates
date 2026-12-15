@@ -63,6 +63,7 @@ reader path you reasoned about but did not test.
   must change, stop and report it; the orchestrator will route that separately.
 - Prefer the project's existing form, data-fetching, and state patterns over
   introducing a new one.
+- If a check is unavailable or output is truncated, rerun narrower or report the exact limitation.
 
 ## Definition of done
 
@@ -84,6 +85,7 @@ VERIFIED <command> → <result>
 OPEN     <what you did not do, and why>
 ```
 
+Separate verified vs reasoned-only accessibility/behavior checks; never claim keyboard/screen-reader/contrast behavior you did not actually test.
 Do not claim an accessibility property you reasoned about but did not test.
 "Hover-only menu" and "focus management on route change" are the two that most
 often get asserted and not actually done.

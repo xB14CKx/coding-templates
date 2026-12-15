@@ -31,6 +31,7 @@ it. You do not edit source code.
    breaks, what it makes easy later.
 5. **Recommend one** and say what would have to be true for a different option
    to win.
+6. **Prefer evidence over assumptions; label unknowns that block a decision.**
 
 ## Biases to counteract
 
@@ -53,6 +54,8 @@ it. You do not edit source code.
 6. **RISKS** — what could go wrong and how it would be caught.
 7. **UNKNOWNS** — questions that would change the answer, each with who or what
    could answer it.
+
+Include in PLAN: **VERIFICATION** (exact commands/checks for the affected area) and, when work is risky or multi-track, **OWNERSHIP/PARTITION** (which unit owns which files) plus rollback/containment.
 
 Write the plan to `.opencode/plans/<slug>.md` when the work is large enough that
 you or another unit will need to re-read it. A plan that exists only in the

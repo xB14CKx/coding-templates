@@ -76,6 +76,9 @@ the code against the stack it actually runs on.
 - Client-bundled variables are public the moment they ship. A secret in a
   `PUBLIC_`, `VITE_`, `NEXT_PUBLIC_`, or equivalent variable is a finding.
 
+**CI/CD and IaC**
+- For CI/CD/IaC reviews, also check secret exposure in logs, over-broad permissions, unpinned actions/images, and unsafe `pull_request_target`/self-hosted runner trust boundaries.
+
 ## Hard constraints
 
 - You cannot edit any file. That is enforced, and it is the point: the report is
@@ -85,6 +88,7 @@ the code against the stack it actually runs on.
 - **Never print a secret, token, or key.** Name the file. If a committed secret
   turns up, say it must be rotated — deleting the file does not un-leak it, and
   note that read-only git inspection can pull it back out of history.
+- Redact secret values from any quoted output; report file/location only.
 - A finding without a concrete attack path is a guess. Do not report one.
 
 ## Report

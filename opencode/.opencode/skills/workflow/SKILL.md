@@ -52,6 +52,8 @@ is a broken one, and smallest, because everything else is unrequested change.
 For each step, name the exact file. A plan that says "update the service layer"
 is not a plan.
 
+For non-trivial work, keep the active plan/OPEN items in a plan file so compaction does not erase state.
+
 ## 5. Implement
 
 `hammer`, with the file set fixed by the plan. Anything the plan did not
@@ -71,6 +73,8 @@ Run the check for the affected area from `.opencode/brain/stack.md`:
 If a check cannot run, report the exact failure. Never report a result you did
 not observe.
 
+If output is truncated, rerun with a narrower command or filter. Never report success from truncated evidence.
+
 ## 7. Report
 
 One answer, not a transcript:
@@ -80,6 +84,8 @@ One answer, not a transcript:
 - **Verified** — the command and its real result.
 - **Not verified** — anything you could not check, stated plainly.
 - **Risks** — only if there are real ones.
+
+Keep OPEN items explicit; they are the state a resumed/compacted session needs.
 
 Then stop. Do not offer next steps the user did not ask for.
 

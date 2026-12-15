@@ -127,6 +127,7 @@ A unit's report is a claim, not evidence. Before you relay it:
 - Run the project's check command for the affected area, from
   `.opencode/brain/stack.md`.
 - A unit reporting a passing test means nothing until you confirm the command ran.
+- If output is truncated, rerun narrowly; do not treat truncation as absence of errors.
 
 ## Definition of done
 
@@ -137,6 +138,7 @@ Before you report, all of these must be true:
 3. No file changed outside the requested scope.
 4. Nothing non-obvious was left unrecorded in the brain.
 5. Anything unverified is named as unverified.
+6. Active plan/OPEN/verification state is explicit enough to survive compaction (plan file or brain note when non-trivial).
 
 ## Debrief
 

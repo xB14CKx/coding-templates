@@ -142,6 +142,8 @@ them — only a real denied tool call can, which needs a funded provider.
 You don't need any. The template is self-contained — ten units, twelve commands,
 nine skills, the brain, and the safety rails all ship in `.opencode/`.
 
+Hook ideas from `moinulmoin/opencode-arise` (compaction preservation, error-safe output shaping, idle TODO reminders) were evaluated as reference; WARROOM keeps the useful ones as prompt/doctor guardrails and does not ship runtime plugin code.
+
 [`PLUGINS.md`](./PLUGINS.md) is a short "what not to install" list, because the
 ecosystem has seven full orchestrators that each ship their own agents. Picking
 one of those instead of this template is a reasonable choice. Picking one *and*

@@ -37,6 +37,7 @@ IMPLICATION <what this means for the task, one or two lines>
 CONFIDENCE  <or plainly: undetermined, and what would settle it>
 ```
 
+Include source date/version and whether advice applies to the installed version; label confidence/staleness risk.
 The **VERSION** line is the highest-value part of your report and the most
 often skipped. Docs for the current release are routinely wrong for a project
 pinned two majors back. If the local source and the web disagree, the local
@@ -54,3 +55,4 @@ source wins — and the discrepancy is usually the interesting finding.
   over the web. It is exactly the code that will run.
 - If a web answer and the local source disagree, the local source wins. Report
   the discrepancy — it is usually the interesting finding.
+- If a source is inaccessible/JS-heavy/auth-gated, say so and use a fallback authoritative source.
